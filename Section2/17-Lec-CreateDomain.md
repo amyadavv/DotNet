@@ -22,3 +22,8 @@
 
 3. ? is used to set that a property can have NULL values. Eg:  public string? RegionImageUrl { get; set; }
 
+4. NuGet packages for Entity Framework. Install entity framework to connect to a SQL server DB. 
+5. Need to install two packages one is 
+- Microsoft.EntityFrameworkCore.SqlServer 
+- Microsoft.EntityFrameworkCore.Tools ( used to run migrations which will used to create a DB )
+
