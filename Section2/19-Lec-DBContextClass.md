@@ -1,15 +1,24 @@
 # DbContext Class 
-1. It is a class that represents a session with a database and provide a set of APIs for performing database operations. This is part of the entity framework core packages. 
-2. The DbContext class is responsible for maintaining a connection to the database, tracking changes to data and performing database operations such as squaring, inserting, updating and deleting. 
+1. It is a class that represents a session with a database and provide a set of APIs for performing database operations. This is part of the entity framework core packages.
+
+2. The DbContext class is responsible for maintaining a connection to the database, tracking changes to data and performing database operations such as squaring, inserting, updating and deleting.
+
 3. It also provide a way to define the database schema using entity classes or domain classes that we build in Walks project, which maps directly to database tables. 
+
 4. So we can say that the Dbcontext class is a bridge between your domain model classes and the database. ( Controller <------->  DbContext <-------> Database )
+
 5. DbContext class is the primary class that is responsible for interacting with the database and performing CRUD operations on our database tables.
+
 6. Whenever a call comes to a controller, in order to get or retrieve a data, the controller will have to talk to the DbContext and it is the responsibility of the DbContext to get the data from the database and provide it back to the controller.
+
 7. NZWalksDbContext class inherits from the DB Context class, which is part of the entity framework core packages. (public class NZWalksDbContext: DbContext)
-8. A DB set is a property of DB context class that represents a collection of entities in the database.
+
 9. public NZWalksDbContext(DbContextOptions dbContextOptions): base(dbContextOptions) // In this constructor we want to pass the DB options because we later on want to send our own connections through the program.cs file. Then we will pass dbContextOptions to the base class 'base(dbContextOptions)'
+
 10. After the constructor we want to create DB sets. A DB set is a property of DB context class that represents a collection of entities in the database.
+
 11. In NZWalks application, we have three entities or domain models. (Difficulty, Region, Walk). So we want to represent the sets of each of these entities as a collection in our database and we will do that inside the DB context. So we will create property for each one of them.
+
 12. When we run entity framework core migrations, these three properties will create tables inside this new database (Database name will be define in the ConnectionStrings in appsettings.json file). 
 public DbSet<Difficulty> Difficulties {get; set;}
 public DbSet<Walk> Walks { get; set; }
@@ -77,3 +86,6 @@ Program.cs:
                        v
                EF Core uses connectionString
 
+
+13. To create constructor use 'ctor' as a shortcut.
+14. 
