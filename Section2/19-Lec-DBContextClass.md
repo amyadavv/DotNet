@@ -27,6 +27,7 @@ public DbSet <Region> Regions { get; set; }
 
 
 
+
 # Detailed Explanation
 
 You wrote this in `Program.cs`:
