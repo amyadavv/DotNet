@@ -10,7 +10,7 @@
     private readonly MyService_service;
 
     public MyController() 
-    {what
+    {
         _service = new MyService();
     }
 
@@ -44,6 +44,7 @@ public class MyController : ControllerBase
     }
 }
 4. Instead of creating the instance within the class. We can easily inject the interface MyService inside our application in the Program.cs file and we also provide the implementation detail of the interface of what we are trying to implement. (at line 28). So MyService has been injected inside the application, inside the controller or any controller that we want to use this MyService, we can easily inject the service as a parameter to the controller or a parameter to the method, and then we can use this service throughout the application. For example, in this index action method.
+By doing that, we can easily change the implementation of MyService to say, MyService2, which is another implementation, and we can easily change the implementation in the Program.cs file just at one place. And then later on all the controllers can easily implement the new implementation, which is now provided and managed by the application. Inject the NZWalksDbContext inside the application so that we can later on use the context class inside the controller or repositories.  
 
 5. private readonly IMyService _service;
 
