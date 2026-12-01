@@ -3,3 +3,5 @@
     "NZWalksConnectionString": "Server=localhost;Database=NZWalksDb;Trusted_Connection=True;TrustServerCertificate=True"
 
     The last two value as per dotnet 6 and 7. We need to use these two information as well so that we can connect to a local instance of sql server.
+
+Now we will inject the DB context inside our application and the DB context will use this connection string to make a connection to the database.
