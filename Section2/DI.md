@@ -68,19 +68,7 @@ public class MyClass {
 }
 ```
 
-2. Setter Injection - Dependencies are assigned to public setter methods, allowing for the injection of dependencies after the object is created or in simple words where dependencies are provided through a property or a method 
-
-Example: 
-``` c# 
-public class MyClass {
-    public IDependency Dependency { private get; set; }
-}
-```
-
-3. Interface injection -  where dependencies are provided through an interface, requiring the class to implement an interface that exposes a method for injecting the dependency.  
-
-
-Example (Constructor DI): 
+### Proper Example (Constructor DI): 
 
 ```c#
 
@@ -145,7 +133,7 @@ Hammering nails
 Sawing wood.
 House built
 
-Explanation: 
+### Explanation: 
 
 1. Objects are created in Main()
 
@@ -172,3 +160,82 @@ _hammer = hammer;
 _saw = saw;
 
 The Builder object keeps references to both objects for later use.
+
+
+
+2. Setter Injection - Dependencies are assigned to public setter methods, allowing for the injection of dependencies after the object is created or in simple words where dependencies are provided through a property or a method 
+
+Example: 
+``` c# 
+public class MyClass {
+    public IDependency Dependency { private get; set; }
+}
+```
+
+### Proper Example - 
+
+``` c# 
+
+using System;
+
+public class Hammer 
+{
+    public void Use ()
+    {
+        Console.WriteLine("Hammering nails");
+    }
+}
+
+public class Saw 
+{
+    public void Use () 
+    {
+        Console.WriteLine("Sawing wood.");
+    }
+}
+
+public class Builder 
+{
+
+    public Hammer Hammer {get; set;}
+    public Saw Saw {get; set;}
+
+    // Setter dependency injection (DI) 
+
+
+
+    public void BuildHouse() 
+    {
+        Hammer.Use();
+        Saw.Use();
+        Console.WriteLine("House built");
+    }
+
+}
+
+internal class Program 
+{
+    static void Main (string[] args) 
+    {
+
+        Hammer hammer = new Hammer();  // Create the dependencies outside
+        Saw saw = new Saw();   // Create the dependencies outside
+        Builder builder = new Builder();
+
+        builder.Hammer = hammer; // Inject dependencies via Setters
+        builder.Saw = saw;   // Inject dependencies via Setters
+
+        builder.BuildHouse();
+        Console.ReadLine();
+    }
+}
+
+```
+
+3. Interface injection -  where dependencies are provided through an interface, requiring the class to implement an interface that exposes a method for injecting the dependency.  
+
+### Example 
+
+
+
+
