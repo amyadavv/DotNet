@@ -51,3 +51,5 @@ namespace NZWalks.API.Controllers
         }
     }
 }
+
+5. return Ok(region); which means a success response with a status of 200 and inside bracket we can specify the object that we want to return as well.
