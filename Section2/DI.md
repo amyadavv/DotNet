@@ -234,8 +234,79 @@ internal class Program
 
 3. Interface injection -  where dependencies are provided through an interface, requiring the class to implement an interface that exposes a method for injecting the dependency.  
 
-### Example 
+### Example - 
 
+```c#
 
+using System;
+
+public interface IToolUser
+{
+    void SetHammer (Hammer hammer);
+    void SetSaw (Saw saw);
+}
+
+public class Hammer 
+{
+    public void Use ()
+    {
+        Console.WriteLine("Hammering nails");
+    }
+}
+
+public class Saw 
+{
+    public void Use () 
+    {
+        Console.WriteLine("Sawing wood.");
+    }
+}
+
+public class Builder: IToolUser
+{
+    private Hammer _hammer;
+    private Saw _saw;
+
+    public void BuildHouse() 
+    {
+        _hammer.Use();
+        _saw.Use();
+        Console.WriteLine("House built");
+    }
+
+    public void SetHammer (Hammer hammer) 
+    {
+        _hammer = hammer;
+    }
+
+    public void SetSaw (Saw saw) 
+    {
+        _saw = saw;
+    }
+
+}
+
+internal class Program 
+{
+    static void Main (string[] args) 
+    {
+
+        Hammer hammer = new Hammer();  // Create the dependencies outside
+        Saw saw = new Saw();   // Create the dependencies outside
+        Builder builder = new Builder();
+
+        builder.SetSaw(saw);
+        builder.SetHammer(hammer);
+
+        builder.BuildHouse();
+        Console.ReadLine();
+    }
+}
+
+```
+
+Explanation: In this case the builder class implements ITooUser interface which defines methods to set there dependencies. 
+The advantage of this is this gave us flexibility.
+Dependencies are injected through interface methods, allowing the class to receive its dependencies from an external source.
 
 
