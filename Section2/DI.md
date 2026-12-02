@@ -84,6 +84,8 @@ Example (Constructor DI):
 
 ```c#
 
+using System;
+
 public class Hammer 
 {
     public void Use ()
@@ -92,18 +94,18 @@ public class Hammer
     }
 }
 
-public class Saw () 
+public class Saw 
 {
     public void Use () 
     {
-        Console.WriteLine("Sawing wood.")
+        Console.WriteLine("Sawing wood.");
     }
 }
 
 public class Builder 
 {
-    private Hammer _hammer;
-    private Saw _saw;
+    private Hammer _hammer;  // The underscore is a common C# naming convention for private fields.
+    private Saw _saw; // Every Builder object has a private field named _saw and _hammer that can store a reference to a Saw and Hammer object.
 
     // constructor dependency injection (DI) 
 
@@ -112,13 +114,14 @@ public class Builder
         _hammer = hammer; 
         _saw = saw;
     }
-}
 
-public void BuildHouse() 
-{
-    _hammer.Use();
-    _saw.Use();
-    Console.WriteLine("House built");
+    public void BuildHouse() 
+    {
+        _hammer.Use();
+        _saw.Use();
+        Console.WriteLine("House built");
+    }
+
 }
 
 internal class Program 
@@ -126,12 +129,11 @@ internal class Program
     static void Main (string[] args) 
     {
 
-        Hammer hammer = new Hamer();
-        Saw saw = new Saw();
+        Hammer hammer = new Hammer();  // These lines create two objects. Hammer object 
+        Saw saw = new Saw();   // These lines create two objects. Saw object
         Builder builder = new Builder(hammer, saw);
         builder.BuildHouse();
-
-        console.ReadLine();
+        Console.ReadLine();
     }
 }
 
@@ -142,3 +144,31 @@ Output:
 Hammering nails
 Sawing wood.
 House built
+
+Explanation: 
+
+1. Objects are created in Main()
+
+Hammer hammer = new Hammer();
+Saw saw = new Saw();
+
+You now have a Hammer object and a Saw object.
+
+2. You pass them to the Builder constructor
+
+Builder builder = new Builder(hammer, saw);
+
+The values of the reference variables hammer and saw are passed into the constructor.
+
+3. The constructor receives them
+
+public Builder(Hammer hammer, Saw saw)
+
+The constructor's parameters now refer to the same objects that were created in Main().
+
+4. The constructor stores them in the fields
+
+_hammer = hammer;
+_saw = saw;
+
+The Builder object keeps references to both objects for later use.
