@@ -57,3 +57,88 @@ In context of above example, instead of the Builder going out to buy tools someo
 ## Different types of DI
 
 1. Constructor injection - where dependencies are provided through a class Constructor, ensuring that the class receives all its dependencies at the time of instantiation. 
+
+Example: So in the Constructor you are passing on the tools such as the saw such as the hammer
+``` c#
+public class MyClass {
+    private readonly IDependency _dependency; 
+    public MyClass (IDependency dependency) {
+        _dependency = dependency;
+    }
+}
+```
+
+2. Setter Injection - Dependencies are assigned to public setter methods, allowing for the injection of dependencies after the object is created or in simple words where dependencies are provided through a property or a method 
+
+Example: 
+``` c# 
+public class MyClass {
+    public IDependency Dependency { private get; set; }
+}
+```
+
+3. Interface injection -  where dependencies are provided through an interface, requiring the class to implement an interface that exposes a method for injecting the dependency.  
+
+
+Example (Constructor DI): 
+
+```c#
+
+public class Hammer 
+{
+    public void Use ()
+    {
+        Console.WriteLine("Hammering nails");
+    }
+}
+
+public class Saw () 
+{
+    public void Use () 
+    {
+        Console.WriteLine("Sawing wood.")
+    }
+}
+
+public class Builder 
+{
+    private Hammer _hammer;
+    private Saw _saw;
+
+    // constructor dependency injection (DI) 
+
+    public Builder (Hammer hammer, Saw saw) 
+    {
+        _hammer = hammer; 
+        _saw = saw;
+    }
+}
+
+public void BuildHouse() 
+{
+    _hammer.Use();
+    _saw.Use();
+    Console.WriteLine("House built");
+}
+
+internal class Program 
+{
+    static void Main (string[] args) 
+    {
+
+        Hammer hammer = new Hamer();
+        Saw saw = new Saw();
+        Builder builder = new Builder(hammer, saw);
+        builder.BuildHouse();
+
+        console.ReadLine();
+    }
+}
+
+```
+
+Output: 
+
+Hammering nails
+Sawing wood.
+House built
