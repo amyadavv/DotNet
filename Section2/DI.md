@@ -59,6 +59,8 @@ In context of above example, instead of the Builder going out to buy tools someo
 1. Constructor injection - where dependencies are provided through a class Constructor, ensuring that the class receives all its dependencies at the time of instantiation. 
 
 Example: So in the Constructor you are passing on the tools such as the saw such as the hammer
+
+
 ``` c#
 public class MyClass {
     private readonly IDependency _dependency; 
@@ -166,6 +168,8 @@ The Builder object keeps references to both objects for later use.
 2. Setter Injection - Dependencies are assigned to public setter methods, allowing for the injection of dependencies after the object is created or in simple words where dependencies are provided through a property or a method 
 
 Example: 
+
+
 ``` c# 
 public class MyClass {
     public IDependency Dependency { private get; set; }
@@ -311,7 +315,7 @@ Dependencies are injected through interface methods, allowing the class to recei
 
 ## Compare Injection methods 
 
-1. Constructor injection - all dependencies are provided at the object creation time which is pretty cool but there are cons to it as well dependencies cannot be changed after object creation.
+1. Constructor injection - all dependencies are provided at the object creation time but there are cons to it as well dependencies cannot be changed after object creation.
 
 2. Setter injection -  The pros is that it allows changing dependencies after object creation. 
 The cons are dependencies might not be set at object creation time leading to potential null reference exceptions as we have seen right we started running it and we saw it crash because we didn't set the different dependencies that were required.
