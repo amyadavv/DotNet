@@ -309,4 +309,12 @@ Explanation: In this case the builder class implements ITooUser interface which 
 The advantage of this is this gave us flexibility.
 Dependencies are injected through interface methods, allowing the class to receive its dependencies from an external source.
 
+## Compare Injection methods 
+
+1. Constructor injection - all dependencies are provided at the object creation time which is pretty cool but there are cons to it as well dependencies cannot be changed after object creation.
+
+2. Setter injection -  The pros is that it allows changing dependencies after object creation. 
+The cons are dependencies might not be set at object creation time leading to potential null reference exceptions as we have seen right we started running it and we saw it crash because we didn't set the different dependencies that were required.
+
+3. Interface injection - The pros are it provides a clear contract for injecting dependencies through interfaces so all of the advantages of interfaces are in here but the cons are it requires additional interfaces to defined for setting dependencies.
 
