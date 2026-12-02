@@ -28,3 +28,12 @@ namespace NZWalks.API.Controllers
         }
     }
 }
+
+3. This is a constructor DI 
+
+  private readonly NZWalksDbContext dbContext;
+
+ public RegionsController (NZWalksDbContext dbContext)
+  {
+    this.dbContext = dbContext;
+  }
