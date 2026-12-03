@@ -10,14 +10,18 @@
 
     return Ok(region);
 }
+
 2. This is coupling our domain model to the API view layer, which is not a good practice. 
         //var region = dbContext.Regions.Find(id);
+
 3. We have  to convert this to DTOs and expose DTOs to the outside layer.
- - Get data from database - Domain models
- - Map domain Models to DTOs
- - Return DTOs. We never return domain models back to the client.
- 4. DTOs should be add in the Models folder
- 5. public IActionResult GetAll()
+    - Get data from database - Domain models
+    - Map domain Models to DTOs
+    - Return DTOs. We never return domain models back to the client.
+
+4. DTOs should be add in the Models folder. DTO can be a subset of the domain model. With this we are decoupling our region domain model from the view layer of the API. 
+
+5. public IActionResult GetAll()
 {
     var regionsDomain = dbContext.Regions.ToList();
     var regionDTO = new List<RegionDTO>();
