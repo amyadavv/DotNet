@@ -29,7 +29,7 @@ public IActionResult GetAll()
     return Ok(regionDTO);
 }
 
-6. The return type for asynchronous methods in ASP.NET Core is a task. Every return type is wrapped inside a task. ( public async Task<IActionResult>  GetAll() ). 
+6. The return type for asynchronous methods in ASP.NET Core is a 'Task'. Every return type is wrapped inside a task. ( public async Task<IActionResult>  GetAll() ). 
 7. This database call is going to the database through the DB context(var regionsDomain = dbContext.Regions.ToList(); ), and we have to make sure that this is an asynchronous call. So we will use the await keyword just before we start this call.
 8. Entity framework core provides us a extension method that is to list async. So whenever the data is back to us, it will create a list from that data. The method is "ToListAsync()"
 9. Now this call is Asynchronous ---- var regionsDomain = await dbContext.Regions.ToListAsync();
