@@ -51,4 +51,10 @@ public IActionResult Create([FromBody] AddRegionRequestDto addRegionRequestDto)
 
 }
 
+3.  dbContext.Regions.Add(regionDomainModel);
+    dbContext.SaveChanges();
+
+    Till now it is just tracking it (line first), then it saves the changes and it will be reflected in the SQL server. 
+
+
 
