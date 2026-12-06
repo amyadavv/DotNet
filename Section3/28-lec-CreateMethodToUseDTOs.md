@@ -64,4 +64,5 @@ public IActionResult GetById([FromRoute] Guid id)
     // Return DTO Back To The Client
     return Ok(regionDTO);
 }
+
 6. We have modified our existing methods and we are now using DTOs to expose to our clients and domain models to map our application to the database.

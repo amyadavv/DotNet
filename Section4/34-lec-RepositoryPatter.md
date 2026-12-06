@@ -1,6 +1,6 @@
 # Repository Pattern
 
-1. Design pattern that helps to separate the data access layer from the rest of the application.
+1. Repository Pattern is a design pattern that helps to separate the data access layer from the rest of the application.
 2. Provides a standard interface, which is an interface class for accessing and managing data in a data store such as database without exposing the underline implementation detail to the rest of the application.
 3. Repository pattern typically involves creating abstraction layer between the application and the data store, which is implemented by a concrete repository class.
 4. The repository class is responsible for performing CRUD operations on the data store and it exposes a set of methods that the application can use to interact with the data.

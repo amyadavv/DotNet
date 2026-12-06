@@ -41,7 +41,7 @@ namespace NZWalks.API.Controllers
                 },
                 new Region
                 {
-                    Id = Guid.NewGuid(),
+                    Id = Guid.NewGuid(),\
                     Name = "Wellington Region",
                     Code = "WLG",
                     RegionImageUrl = "https://images.pexels.com/photos/814285/pexels-photo-814285.jpeg"
