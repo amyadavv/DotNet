@@ -1,8 +1,11 @@
 # Implementation Repository Pattern
 
 1. To implement repositories, we first have to create an interface for the repository. If we want to create a repository for the region domain model which we will use to just interact with the regions table, we would need a IRegionRepository and after that, after we created the interface which exposes the CRUD operations, we would then need an implementation, a concrete implementation that would actually implement all these methods for us (CRUD). 
+
 2. Now the implementation can be named as a SQLRegionRepository. If we are using SQL server with entity framework and if it was a in-memory region repository, that means we must be using an in-memory database. Then swapping becomes really easy once we have used the repository pattern.
+
 3. Now create a repository folder. Inside the repositories folder we would need an interface for the region repository. (IRegionRepository)
+
 4. using NZWalks.API.Models.Domain;
 
 namespace NZWalks.API.Repositories
@@ -16,10 +19,11 @@ namespace NZWalks.API.Repositories
         Task<List<Region>> GetAllAsync();
 
         // This method would return the list of regions back from the database and we will get the list of domain models back from the database using the dbcontext.
-        // If I call this method, this method will be then used by the controller because we expose the interface to the application, not the implementation 
+        // This is the first method definition that I have inside the IRegionRepository that I want all the regions back ff I call this method, this method will be then used by the controller because we expose the interface to the application, not the implementation 
         // Now that we have a definition, lets create an implementation that will implement this interface. Inside the repositories folder.
     }
 }
+
 5. using Microsoft.EntityFrameworkCore;
 using NZWalks.API.Data;
 using NZWalks.API.Models.Domain;
@@ -48,6 +52,7 @@ namespace NZWalks.API.Repositories
         // We can now inject this inside our application in the program.cs file.
     }
 }
+
  6. builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();
 // Whenever I want to use IRegionRepository, I want to pass the concrete  implementation of SQLRegionRepository. Above line basically injects the IRegionRepository with the implementation SQLRegionRepository.
 
@@ -103,7 +108,9 @@ namespace NZWalks.API.Controllers
 }
 
 10.  var regionsDomain = await regionRepository.GetAllAsync(); - The GetAllAsync() is the method which we declare in the interface (IRegionRepository) and we use that one. Then it is define in the SQLRegionRepository. Now it is the responsibility of the concrete class SQLRegionRepository to give me the information from the database.
+
 11. IRegionRepository is basically a layer between our data and the application.
+
 12. Now our controller calls the repository and the repository is the one who is responsible to talk to the database.
 
 
@@ -112,7 +119,9 @@ namespace NZWalks.API.Controllers
 1. The application is using SQL server implementation using dbcontext let say the business decides not to use SQL server, but to use an in-memory database.
 
 2. What the developer will now do is to create another concrete implementation of the IRegionRepository. Creates a new class in the repository folder, that class also implements the IRegionRepository because it has to get the list of regions back using this method. To implement the repository press control + . to get the method extract.
+
 3. I am passing the or returning a hard coded list back.
+
 4. using NZWalks.API.Models.Domain;
 
 namespace NZWalks.API.Repositories
@@ -137,4 +146,5 @@ namespace NZWalks.API.Repositories
 }
 
 5. So what the developer would do is to go to the Program.cs file and instead of this implementation ( 6. builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();) I will change this to the InMemoryRegionRepository() implementation. That means whenever somebody or the controller calls the IRegionRepository(), instead they will get the implementation InMemoryRegionRepository(). (builder.Services.AddScoped<IRegionRepository, InMemoryRegionRepository>();)
+
 6. When you run the getAll api you will get region coming from InMemoryRegionRepository not the SQLRegionRepository implementation.
