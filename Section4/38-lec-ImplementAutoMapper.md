@@ -1,8 +1,10 @@
-# Implementation of Automapper
+# Implementation of Auto mapper
+
+0. In our NZWalk API till now we do mapping the domain models to Dtos and we were also doing the mapping between a DTO to a domain model and vice versa, sometimes even twice in the same method, because you were receiving a DTO and we also wanted to expose a DTO, but we had a domain model in between. So things like these, which are just repetitive and redundant, auto mapper takes away quite a lot of that with a single line of code. So implementing auto mapper will make your code look much cleaner and much reliable. 
 
 1. Auto mapper is just another way to do this stuff. It is not a complete replacement, so if you want, you can stick with this mapping of the DTOs to domain models or the domain models to DTOs. Thats is totally fine. But if you want, you can also reduce these lines of code by a single line of code by using auto mapper.
 
-2. To use auto mapper we have to install the packages for auto mapper.
+2. To use auto mapper we have to install the packages for auto mapper. Right click on the dependencies - click manage NuGet packages and browse for package called auto mapper. 
 
 3. We now want to create the mapping profiles for our models. For that I will create a folder inside the project. Inside the mappings folder I will create a profiles class, or you can also call it a mapping class. 
 
