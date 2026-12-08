@@ -72,3 +72,27 @@ namespace NZWalks.API.Mappings
 
 
 ```
+
+9. We know the property names are the same, we don't have to define member properties the mapping properties explicitly. We can also add '.ReverseMap();' in case we are using the regionDTO to region. 
+
+```c#
+
+using AutoMapper;
+using NZWalk.API.Models.Domain;
+using NZWalk.API.Models.DTO;
+
+namespace NZWalk.API.Mappings
+{
+    public class AutoMapperProfiles: Profile
+    {
+        public AutoMapperProfiles()
+        {
+            CreateMap<Region, RegionDto>().ReverseMap();
+        }
+    }
+}
+
+
+```
+
+10. But before we can actually use auto mapper we have to tell the application to use these profiles when the application starts. Now we have to inject the auto mapper when the application starts in program.cs file. 'builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));'
