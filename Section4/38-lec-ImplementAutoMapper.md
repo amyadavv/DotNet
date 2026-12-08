@@ -139,4 +139,72 @@ namespace NZWalk.API.Controllers
         }
 
 
+        // GET REGION BY ID
+        [HttpGet]
+        [Route("{id:Guid}")]
+        public async Task <IActionResult> GetById([FromRoute] Guid id)
+        {
+            //var region = dbContext.Regions.Find(id);
+            var regionDomain = await regionRepository.GetByIdAsync(id);
+
+            if (regionDomain == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<RegionDto>(regionDomain));
+        }
+
+
+        // POST
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] AddRegionRequestDto addRegionRequestDto)
+        {
+
+            var regionDomainModel = mapper.Map<Region>(addRegionRequestDto);
+
+            regionDomainModel = await regionRepository.CreateAsync(regionDomainModel);
+
+            var regionDto = mapper.Map<RegionDto>(regionDomainModel);
+
+            return CreatedAtAction(nameof(GetById), new { id = regionDto.Id }, regionDto);
+        }
+
+
+        [HttpPut]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateRegionRequestDto updateRegionRequestDto)
+        {
+            var regionDomainModel = mapper.Map<Region>(updateRegionRequestDto);
+
+            regionDomainModel =  await regionRepository.UpdateAsync( id, regionDomainModel);
+
+            if (regionDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<RegionDto>(regionDomainModel));
+
+        }
+
+
+        [HttpDelete]
+        [Route ("{id:Guid}")]
+
+        public async Task<IActionResult> Delete([FromRoute] Guid id)
+        {
+            var regionDomainModel = await regionRepository.DeleteAsync(id);
+
+            if(regionDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<RegionDto>(regionDomainModel));
+        }
+    }
+}
+
+
 ```
