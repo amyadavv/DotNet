@@ -1,0 +1,1 @@
+1. Make sure you have empty table before proceeding data seeding.  
