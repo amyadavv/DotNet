@@ -95,4 +95,48 @@ namespace NZWalk.API.Mappings
 
 ```
 
-10. But before we can actually use auto mapper we have to tell the application to use these profiles when the application starts. Now we have to inject the auto mapper when the application starts in program.cs file. 'builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));'
+10. But before we can actually use auto mapper we have to tell the application to use these profiles when the application starts. Now we have to inject the auto mapper when the application starts in program.cs file. So now when the application runs, it will scan for all the mappings that it could find in this file and it will basically have that stored. And when it needs it, it will be injected in the controller so that we can use the mapping whenever we want to.
+
+'builder.Services.AddAutoMapper(cfg => cfg.AddProfile<AutoMapperProfiles>());'
+
+11. mapper.Map<List<RegionDto>>(regionsDomain);" It takes a type so it needs a destination. So we were converting map domain models to dtos which is a list of region dto. So we need a list of region dot and in bracket we want to supply the source which is region domain model. So we are converting/mapping domain model to dto. 
+
+``` c#
+
+using AutoMapper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using NZWalk.API.Data;
+using NZWalk.API.Models.Domain;
+using NZWalk.API.Models.DTO;
+using NZWalk.API.Repositories;
+
+namespace NZWalk.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class RegionsController : ControllerBase
+    {
+        private readonly NZWalksDbContext dbContext;
+        private readonly IRegionRepository regionRepository;
+        private readonly IMapper mapper;
+
+        public RegionsController(NZWalksDbContext dbContext, IRegionRepository regionRepository, IMapper mapper)
+        {
+            this.dbContext = dbContext;
+            this.regionRepository = regionRepository;
+            this.mapper = mapper;
+        }
+
+        // Get all regions 
+        [HttpGet]
+        public async Task <IActionResult> GetAll()
+        {
+            var regionsDomain = await regionRepository.GetAllAsync();
+
+            return Ok(mapper.Map<List<RegionDto>>(regionsDomain));
+        }
+
+
+```
