@@ -1,4 +1,4 @@
-# Automapper
+# Auto mapper
 
 1. Auto mapper is a popular object to object mapping library for Dotnet applications, including ASP.NET core. It allows us to simplify the mapping process between two objects with different structures by defining mappings between their properties.
 

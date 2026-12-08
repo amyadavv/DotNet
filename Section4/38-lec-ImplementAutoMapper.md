@@ -16,6 +16,36 @@
 
 7. Now auto mapper does give us a smart way to do a reverse mapping as well. In case you also want to map domain model to DTO. Either you can just type it one more time and change the values around, or you can use a reverse map. Using a reverse map, auto mapper automatically defines a reverse map between the source and destination as well. -  CreateMap<UserDTO, UserDomain>().ReverseMap();
 
+```c#
+
+using AutoMapper;
+
+namespace NZWalks.API.Mappings
+{
+    public class AutoMapperProfiles : Profile
+    {
+        public AutoMapperProfiles()
+        {
+            CreateMap<UserDTO, UserDomain>().ReverseMap();
+        }
+    }
+
+    public class UserDTO
+    {
+       public string FullName { get; set; }
+    }
+    public class UserDomain
+    {
+        public string FullName { get; set; }
+    }
+}
+```
+
+8. What will happen if the property names were slightly different in each of the domain and DTO, which could totally be possible. So let's say our user domain model had the property of 'Name', and that's the full name as well. And the UserDTO has the property of 'FullName'. Now auto mapper won't be able to map the property because the property names don't match and hence it won't be able to map the 'FullName' to the 'name' property. In the domain model we have to do something different over here, before the reverse map I want to also use this method 'ForMember', and we will say ForMember(x => x.Name, opt => opt.MapFrom(x => x.FullName)); and we can explicitly define where to map the value from in the source. So I am telling auto mapper put the value here -  "UserDomain" "Name" from  'UserDTO' 'FullName' property 
+
+```c#
+
+
 using AutoMapper;
 
 namespace NZWalks.API.Mappings
@@ -38,4 +68,5 @@ namespace NZWalks.API.Mappings
     }
 }
 
-8. What will happen if the property names were slightly different in each of the domain and DTO, which could totally be possible. So let's say our user domain model had the property of name, and that's the full name as well. And the DTO has the property of full name. Now auto mapper won't be able to map the property because the property names don't match and hence it won't be able to map the full name to the name property. In the domain model we have to do something different over here, before the reverse map I want to also use this method for member, and we will say for member x such that x dot name which 
+
+```
