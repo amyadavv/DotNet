@@ -33,6 +33,8 @@ we have a model builder which we will use in our in the part of the data seeding
 
 
 
+
+
  So first of all, let's create a new list of domain model difficulty. So variable difficulties is equal to new list of the difficulty domain model and make sure it's coming from the domain model folder over here. And after that, we will add the difficulties here. So a new difficulty. It needs two properties and ID. Which is a grid and a name property as well, which is a string. And because we need three of them. So I'll just copy the structure two more times. So these are the three difficulties that we need. But we need to populate them with the, uh, with their values.  
  
  
