@@ -20,22 +20,10 @@ we have a model builder which we will use in our in the part of the data seeding
 
 4. So I cannot use Guid.NewGuid() because that will change the value every time I run entity framework core migrations.
 
-5. So I will create three identifiers for the guid identifiers for difficulties. And you can do that using the C-sharp interactive window. If you don't know how to get to it, you can go through it from View -> other windows -> and you can open C-sharp interactive window and you can generate guids just like normally we do it using this window so you can type Guid.NewGuid(). It's a method and just press enter and this will generate a new guid for us.
+5. So I will create three identifiers for the guid identifiers for difficulties. And you can do that using the C-sharp interactive window. If you don't know how to get to it, you can go through it from View -> other windows -> and you can open C-sharp interactive window and you can generate guids just like normally we do it using this window so you can type Guid.NewGuid(). It's a method and just press enter and this will generate a new guid for us. "Id = Guid.Parse("304c4e1d-a75e-4422-910f-2091970315e3"),"
 
 
 
-
-
-
-
-
-
-
-
-
-
-
- So first of all, let's create a new list of domain model difficulty. So variable difficulties is equal to new list of the difficulty domain model and make sure it's coming from the domain model folder over here. And after that, we will add the difficulties here. So a new difficulty. It needs two properties and ID. Which is a grid and a name property as well, which is a string. And because we need three of them. So I'll just copy the structure two more times. So these are the three difficulties that we need. But we need to populate them with the, uh, with their values.  
  
  
  
