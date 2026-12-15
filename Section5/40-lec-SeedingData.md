@@ -4,7 +4,6 @@
 
 2. Open DB context file (NZWalksDbContext.cs) in here we want to seed some data and that is performed in the on model creating method, which is an override method. So you can create the structure by writing 
 
-
 ```c#
 
 protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -13,7 +12,6 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 }
 
 ```
-
 we have a model builder which we will use in our in the part of the data seeding process. 
 
 3. We need to create a list of the domain model difficulty, which has two properties, ID and name.  So I will create a new list and then seed this list into the database.
@@ -24,15 +22,13 @@ we have a model builder which we will use in our in the part of the data seeding
 
 6. Now the way to seed is really simple. "modelBuilder.Entity<Difficulty>().HasData(difficulties);" So the difficulties should be the list of the array. And this will basically seed difficulties to the database.
 
- 
- 7. We have to run entity framework core migrations to seed data into the database. We have to first create a migration and then update the database. Open package manager console, which is Tools in NuGet package manager, after that, we will write:
+7. We have to run entity framework core migrations to seed data into the database. We have to first create a migration and then update the database. Open package manager console, which is Tools in NuGet package manager, after that, we will write:
 "Add - migration "seating data for difficulties and regions"".
 
-8. Now time to run the second command that is update hyphen database and that will actually insert the records that we have over here inside the tables. So this will be done anytime soon. So this is running the script now and if I open the tables, we had this empty, but if I execute it now, we have the regions table, so we have the ID code name and region image URL as optional. So we have images for some and not for the others. And if I open the difficulties table as well, we should have three records in there hard, easy and medium. So we have done the data seeding for the difficulties and the regions. So now in the next few lectures we will work on the Xbox controller where we will be doing CRUD operations on Xbox and we will also be bringing details for difficulties and regions for that particular work.
+8. Now run the second command that is: "Update - database" 
+and that will actually insert the records that we have over here inside the tables. 
 
-
-
- Final Code: 
+9. Final Code: 
 
  ```c#
 
