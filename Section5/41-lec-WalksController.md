@@ -1,7 +1,5 @@
 # Walks Controller
 
-1. In the last lecture we seeded some data for the difficulties and regions so that we could use this data to create walks for our application. And now it's time to create the new walks endpoint.
-
 2. So I will create a new controller so I can close this dbcontext for now. And in the controllers I will right click on the controllers folder, add a new controller, I will select API from the left hand side and will use the API controller empty template. So click on that and click on the add button. I will call this the Walks controller. So I will rename this to `WalksController.cs`, click on the add button.
 
 3. So we have the same empty API controller which is attribute. It has the attribute of `[ApiController]` telling our application that this is the API controller and not a MVC controller. We also have the route which is pointing to `/api/walks`. So if you reach this endpoint you will reach this controller and then we want to access the action method using the HTTP verbs.

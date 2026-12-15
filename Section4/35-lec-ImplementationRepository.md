@@ -19,7 +19,7 @@ namespace NZWalks.API.Repositories
         Task<List<Region>> GetAllAsync();
 
         // This method would return the list of regions back from the database and we will get the list of domain models back from the database using the dbcontext.
-        // This is the first method definition that I have inside the IRegionRepository that I want all the regions back ff I call this method, this method will be then used by the controller because we expose the interface to the application, not the implementation 
+        // This is the first method definition that I have inside the IRegionRepository that I want all the regions back if I call this method, this method will be then used by the controller because we expose the interface to the application, not the implementation 
         // Now that we have a definition, lets create an implementation that will implement this interface. Inside the repositories folder.
     }
 }
