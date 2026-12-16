@@ -42,7 +42,7 @@ public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequ
 CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
 ```
 
-7. So with that, I can come back to the controller and using the mapper, which I will inject inside the controller, I can do the mapping. So let's create a constructor and using constructor injection, I will inject the mapper in here so `IMapper` which is coming from AutoMapper. Give it a name and press `Ctrl + .` to create and assign this field.
+7. Now inject mapping inside the controller.
 
 ```c#
 private readonly IMapper mapper;
@@ -53,11 +53,7 @@ public WalksController(IMapper mapper)
 }
 ```
 
-11. So now I can use this mapper property over here. So `mapper.Map` and we want to map it into a `Walk` domain model, press `Ctrl + .` to get this from the walk domain model folder. And after that we want to provide the source which is the request DTO over here. So let's collect that inside a variable so I can say `var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);`
-
-12. Now I want to call the repository for walks and I want to create a new walk, but I don't have the repository for walks. So let's have. We'll have to create the repository. So I will create an interface first and then the concrete implementation. So right click on repositories, add a new class, and I will call this `IWalkRepository.cs`. Click on add. And because I didn't select it an interface, we have to make it an interface. So I will change this from a class to an interface because I only want the definition of the methods over here.
-
-13. So first of all, we are creating the create method. So the name of the method is `CreateAsync` and it requires the `Walk` domain model. So I can say `Walk`, which is coming from the domain models folder, because repositories always deals with domain models and I can call this `walk` and in return it will have a `Task<Walk>` when this is successful.
+8. We'll have to create the repository `IWalkRepository.cs`. We are creating the create method. So the name of the method is `CreateAsync` and it requires the `Walk` domain model because repositories always deals with domain models and I can call this `walk` and in return it will have a `Task<Walk>` when this is successful.
 
 ```c#
 public interface IWalkRepository
@@ -66,7 +62,7 @@ public interface IWalkRepository
 }
 ```
 
-14. So now we have the method definition. We can now go on and create the concrete implementation. So right click on repositories again, add a new class this time and change this to `SQLWalkRepository.cs` and click enter. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet. So I will press `Ctrl + .` by clicking over here and implement the interface.
+14. Now we have to create the concrete implementation `SQLWalkRepository.cs`. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet.
 
 15. So we have the structure for the method ready. It's just now time to implement this method. I will first make the method asynchronous and we'll remove this `NotImplementedException` line. I will now use this `Walk` domain model and using the DB context, I will save it to the database, but in the repository we need the DB context. So let's inject that in the constructor as well. So `ctor` or press double tab and then let's inject this `NZWalksDbContext` and give it a name, let's say `dbContext`, press `Ctrl + .` create and assign field.
 
@@ -160,3 +156,6 @@ public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequ
 26. So now we have our request, complete with all the information we need. And if I click on the execute button, it is now talking to the API and Entity Framework Core is creating this walk for us. So if I scroll down now, I see a 200 success response back and all the fields that we created. We also have the new identifier and AutoMapper did all the mapping for us. To confirm this from the database side, I will open SQL Server and right click on walks and select this and we have this new walk created for us, which is the Mount Victoria Lookout Walk, and we have all the information coming back as it should be.
 
 27. So now that we have created the ADD method to add a walk, we will go on and create other methods, which is the get walks, get single walk. We will update a walk and we will delete a walk as well.
+
+
+full code paste
