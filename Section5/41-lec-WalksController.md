@@ -13,9 +13,9 @@ public async Task<IActionResult> Create()
 }
 ```
 
-5. And because this is a post method, we need a body that this method can accept as parameters and we will use that request DTO to create this new walk. So we want to create a new request DTO for this create method similar to how we did for the regions controller. So I can come to the DTO folder over here, right click, add a new class and I will call this the `AddWalkRequestDto` and the naming is quite similar to how we had the `AddRegionRequestDto`, but this is for the walk request and let's see what we want to receive from the swagger client or any other client.
+4. And because this is a post method, we need a body that this method can accept as parameters and we will use that request DTO to create this new walk. So we want to create a new request DTO for this create method. I will create a `AddWalkRequestDto.cs` class.
 
-6. So let's open the Walks domain model as well. And it has a few properties over here, so we'll just focus on this selection for now. We have the ID property, but we don't accept the ID from the client. The application creates us themselves and we have other properties over here which we want to accept from the client. So it's an easy thing to do would be to copy it from the domain model and paste it in the `AddWalkRequestDto`. And these will be the properties that we want to accept from Swagger. So we want the name, description, length in kilometers of that Walk, the Walk image URL, which is an optional parameter. Then we also need the difficulty ID for this walk, which will be hard, easy or medium, but the ID for it and also the region this walk belongs to, but also the ID of this region.
+5. So we want the name, description, length in kilometers of that Walk, the Walk image URL, which is an optional parameter. Then we also need the difficulty ID for this walk, and also the region ID.
 
 ```c#
 public class AddWalkRequestDto
