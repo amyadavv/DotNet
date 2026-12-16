@@ -64,10 +64,6 @@ public interface IWalkRepository
 
 14. Now we have to create the concrete implementation `SQLWalkRepository.cs`. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet.
 
-15. So we have the structure for the method ready. It's just now time to implement this method. I will first make the method asynchronous and we'll remove this `NotImplementedException` line. I will now use this `Walk` domain model and using the DB context, I will save it to the database, but in the repository we need the DB context. So let's inject that in the constructor as well. So `ctor` or press double tab and then let's inject this `NZWalksDbContext` and give it a name, let's say `dbContext`, press `Ctrl + .` create and assign field.
-
-16. So we can now use this `dbContext`. And let's await on this because we will use the asynchronous method. So `dbContext.Walks.AddAsync(walk)` method and provide the value of the walk that is coming in. And once we have done that we will use the `await dbContext.SaveChangesAsync()` method and this will save the changes to the database and it will create a new walk for us. And finally we can return the walk back to the caller.
-
 ```c#
 public class SQLWalkRepository : IWalkRepository
 {
