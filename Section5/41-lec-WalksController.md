@@ -8,9 +8,8 @@
 
 ```c#
 [HttpPost]
-public async Task<IActionResult> Create()
-{
-}
+public async Task<IActionResult> Create() { }
+
 ```
 
 4. And because this is a post method, we need a body that this method can accept as parameters and we will use that request DTO to create this new walk. So we want to create a new request DTO for this create method. I will create a `AddWalkRequestDto.cs` class.
@@ -33,9 +32,8 @@ public class AddWalkRequestDto
 //Walks Controller
 
 [HttpPost]
-public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
-{
-}
+public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto) { }
+
 ```
 
 6. So we want to map the `AddWalkRequestDto` to the `Walk` domain model, but we don't want to map it manually because we have AutoMapper doing this stuff for us. We just want to create the mapping profile for this type of a mapping.
@@ -44,7 +42,7 @@ public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequ
 CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
 ```
 
-10. So with that, I can come back to the controller and using the mapper, which I will inject inside the controller, I can do the mapping. So let's create a constructor and using constructor injection, I will inject the mapper in here so `IMapper` which is coming from AutoMapper. Give it a name and press `Ctrl + .` to create and assign this field.
+7. So with that, I can come back to the controller and using the mapper, which I will inject inside the controller, I can do the mapping. So let's create a constructor and using constructor injection, I will inject the mapper in here so `IMapper` which is coming from AutoMapper. Give it a name and press `Ctrl + .` to create and assign this field.
 
 ```c#
 private readonly IMapper mapper;
