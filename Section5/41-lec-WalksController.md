@@ -29,18 +29,16 @@ public class AddWalkRequestDto
 }
 ```
 
-7. So we have the request already. Let's use this inside the controller. So I will say this input parameter will be coming `[FromBody]` and the parameter type will be add request sorry, `AddWalkRequestDto` and let's give it a name.
-
 ```c#
+//Walks Controller
+
 [HttpPost]
 public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
 {
 }
 ```
 
-8. So now we are getting the input parameter from Swagger. The first thing we will do is to map this input parameter to a domain model of `Walk`. So let's map this DTO to domain model. You can also mention which DTO to which domain model. So we want to map the `AddWalkRequestDto` to the `Walk` domain model, but we don't want to map it manually because we have AutoMapper doing this stuff for us. We just want to create the mapping profile for this type of a mapping.
-
-9. So I will open the mappings folder. Open the `AutoMapperProfiles`. And now I want to create a new map between the `AddWalkRequestDto` and the `Walk` domain model. And I can also do a reverse map in case I need it for later.
+6. So we want to map the `AddWalkRequestDto` to the `Walk` domain model, but we don't want to map it manually because we have AutoMapper doing this stuff for us. We just want to create the mapping profile for this type of a mapping.
 
 ```c#
 CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
