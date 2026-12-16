@@ -98,9 +98,7 @@ public WalksController(IMapper mapper, IWalkRepository walkRepository)
 }
 ```
 
-19. After this, we have to return the response back. So return a 201 Created. But we don't have a get method yet, so I'll just return a okay response for now with the method domain model, but we have to map it first to a DTO and we don't even have a DTO of `Walk`, which we will create just now. So I will write the comment `// Map Domain Model to DTO` because we are sending this back to the client.
-
-20. So I will right click on the folder, add a class and I will change this to `WalkDto`. And `WalkDto` will have the same properties if you want to expose them. So I will copy the properties from here and we'll return this back inside the `WalkDto`. And for now, I have just copied the properties from here. I'm not giving the region information back or the difficulty information back, but we will see that in a later lecture. So I'm sending this back in the `WalkDto`.
+13. We have to return the response back. So return a 201 Created. But we don't have a get method yet, so I'll just return a okay response for now with the method domain model, but we have to map it first to a DTO and we don't even have a DTO of `Walk`. 
 
 ```c#
 public class WalkDto
@@ -115,13 +113,11 @@ public class WalkDto
 }
 ```
 
-21. I can now come back and create a map for the domain model to DTO. So open the `AutoMapperProfiles` again, which is in the mappings folder. Create a new map and this time it will be between the `Walk` domain model and the `WalkDto`. And also do a reverse map because that's what we are doing over here now.
+14. Create a map for the domain model to DTO.
 
 ```c#
 CreateMap<Walk, WalkDto>().ReverseMap();
 ```
-
-22. So let's come back to the controller and this final thing will be use the mapper and I can do this inside the `Ok`, so `mapper.Map<WalkDto>(walkDomainModel)` and I have to map this to a DTO so `WalkDto` and map this from the `Walk` domain model. And with that we have our `Create` action method ready, and it's now time to test our functionality.
 
 ```c#
 // CREATE Walk
@@ -138,16 +134,5 @@ public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequ
     return Ok(mapper.Map<WalkDto>(walkDomainModel));
 }
 ```
-
-23. So I will run the application. When we run our application, we see this new endpoint called `Walks` and it has the POST action method. So if I expand on this and click on the Try It Out button, we need a few details that we have to send through Swagger into the API so that the API can create the walk for us.
-
-24. So let's give these names. Let's say I give a walk that is present in Wellington, so let's give the name of the walk which is Mount Victoria Lookout, let's say walk. Then we need a description. Let's just use any description for now because this is only for testing purposes. I'm saying this is an easy 20 to 30 minute walk to the lookout and other information. So let `LengthInKm`. Let's say this is five in kilometers. `WalkImageUrl` because this is optional, I will just keep it as `null` for now and then we need the `DifficultyId` and the `RegionId`.
-
-25. So the difficulty of this walk, let's say this was an easy walk, so I would want to give the `DifficultyId` for the easy difficulty. Don't get confused with the ID that swagger is providing us because it is just providing us with a dummy `Guid` or a unique identifier. But we can't use this because we don't have a difficulty with this ID. So we would have to go back to our database and copy the `DifficultyId` from here that is present in our database. So let's select on that and let's select the easy `DifficultyId`. So I will copy that. Come back to swagger and paste the `DifficultyId` over here. And similarly, I would need the `RegionId` because this walk is in Wellington. I would copy the Wellington `RegionId`. So again, select the regions table and then copy the Wellington ID from here and paste it back inside Swagger.
-
-26. So now we have our request, complete with all the information we need. And if I click on the execute button, it is now talking to the API and Entity Framework Core is creating this walk for us. So if I scroll down now, I see a 200 success response back and all the fields that we created. We also have the new identifier and AutoMapper did all the mapping for us. To confirm this from the database side, I will open SQL Server and right click on walks and select this and we have this new walk created for us, which is the Mount Victoria Lookout Walk, and we have all the information coming back as it should be.
-
-27. So now that we have created the ADD method to add a walk, we will go on and create other methods, which is the get walks, get single walk. We will update a walk and we will delete a walk as well.
-
 
 full code paste
