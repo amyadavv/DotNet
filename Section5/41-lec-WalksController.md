@@ -14,8 +14,6 @@ public async Task<IActionResult> Create() { }
 
 4. And because this is a post method, we need a body that this method can accept as parameters and we will use that request DTO to create this new walk. So we want to create a new request DTO for this create method. I will create a `AddWalkRequestDto.cs` class.
 
-5. So we want the name, description, length in kilometers of that Walk, the Walk image URL, which is an optional parameter. Then we also need the difficulty ID for this walk, and also the region ID.
-
 ```c#
 public class AddWalkRequestDto
 {
@@ -36,11 +34,7 @@ public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequ
 
 ```
 
-6. So we want to map the `AddWalkRequestDto` to the `Walk` domain model, but we don't want to map it manually because we have AutoMapper doing this stuff for us. We just want to create the mapping profile for this type of a mapping.
-
-```c#
-CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
-```
+6. So we want to map the `AddWalkRequestDto` to the `Walk` domain model, but we don't want to map it manually because we have AutoMapper doing this stuff for us. We just want to create the mapping profile for this type of a mapping. `CreateMap<AddWalkRequestDto, Walk>().ReverseMap();`
 
 7. Now inject mapping inside the controller.
 
@@ -65,25 +59,31 @@ public interface IWalkRepository
 9. Now we have to create the concrete implementation `SQLWalkRepository.cs`. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet.
 
 ```c#
-public class SQLWalkRepository : IWalkRepository
+using NZWalk.API.Data;
+using NZWalk.API.Models.Domain;
+
+namespace NZWalk.API.Repositories
 {
-    private readonly NZWalksDbContext dbContext;
-
-    public SQLWalkRepository(NZWalksDbContext dbContext)
+    public class SQLWalkRepository : IWalkRepository
     {
-        this.dbContext = dbContext;
-    }
+        private readonly NZWalksDbContext dbContext;
 
-    public async Task<Walk> CreateAsync(Walk walk)
-    {
-        await dbContext.Walks.AddAsync(walk);
-        await dbContext.SaveChangesAsync();
-        return walk;
+        public SQLWalkRepository(NZWalksDbContext dbContext)
+        {
+            this.dbContext = dbContext;
+        }
+        public async Task<Walk> CreateAsync(Walk walk)
+        {
+            await dbContext.Walks.AddAsync(walk);
+            await dbContext.SaveChangesAsync();
+            return walk;
+        }
     }
 }
+
 ```
 
-10. So we have the first method ready and we will use this method in the controller, but we haven't . So don't forget to injected this new repository into our application otherwise you will end up in an exception because the controller won't be able to get any instance of this repository. ` builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>(); `
+10. So we have the first method ready and we will use this method in the controller, but we haven't. So don't forget to injected this new repository into our application otherwise you will end up in an exception because the controller won't be able to get any instance of this repository. ` builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>(); `
 
 11. I can now inject IWalkRepository in the constructor of the `WalksController`. 
 
@@ -113,26 +113,93 @@ public class WalkDto
 }
 ```
 
-14. Create a map for the domain model to DTO.
+14. Create a map for the domain model to DTO. `CreateMap<Walk, WalkDto>().ReverseMap();`
+
 
 ```c#
-CreateMap<Walk, WalkDto>().ReverseMap();
-```
+// Walks controller
 
-```c#
-// CREATE Walk
-// POST: /api/walks
-[HttpPost]
-public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+using AutoMapper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using NZWalk.API.Models.Domain;
+using NZWalk.API.Models.DTO;
+using NZWalk.API.Repositories;
+
+namespace NZWalk.API.Controllers
 {
-    // Map DTO to Domain Model
-    var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);
+    //api/walks
+    [Route("api/[controller]")]
+    [ApiController]
+    public class WalksController : ControllerBase
+    {
+        private readonly IMapper mapper;
+        private readonly IWalkRepository walkRepository;
 
-    await walkRepository.CreateAsync(walkDomainModel);
+        public WalksController(IMapper mapper, IWalkRepository walkRepository)
+        {
+            this.mapper = mapper;
+            this.walkRepository = walkRepository;
+        }
 
-    // Map Domain Model to DTO
-    return Ok(mapper.Map<WalkDto>(walkDomainModel));
+        // POST: api/walks
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+        {
+            // Map DTO to domain model
+            var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);
+
+            await walkRepository.CreateAsync(walkDomainModel);
+
+            // Map domain model to DTO
+
+            return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+        }
+    }
 }
+
 ```
 
-full code paste
+```c#
+// AutoMapperProfiles
+
+using AutoMapper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using NZWalk.API.Models.Domain;
+using NZWalk.API.Models.DTO;
+using NZWalk.API.Repositories;
+
+namespace NZWalk.API.Controllers
+{
+    //api/walks
+    [Route("api/[controller]")]
+    [ApiController]
+    public class WalksController : ControllerBase
+    {
+        private readonly IMapper mapper;
+        private readonly IWalkRepository walkRepository;
+
+        public WalksController(IMapper mapper, IWalkRepository walkRepository)
+        {
+            this.mapper = mapper;
+            this.walkRepository = walkRepository;
+        }
+
+        // POST: api/walks
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+        {
+            // Map DTO to domain model
+            var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);
+
+            await walkRepository.CreateAsync(walkDomainModel);
+
+            // Map domain model to DTO
+
+            return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+        }
+    }
+}
+
+ ```
