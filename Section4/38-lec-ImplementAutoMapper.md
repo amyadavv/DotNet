@@ -10,9 +10,9 @@
 
 4. Now the AutoMapperProfiles class inherits from a class from the Auto mapper package, which is the profile class (Profile).
 
-5. After that we have to create a constructor and inside the constructor we will now create the mappings. Mappings can be created using the method create map. CreateMap<> needs two types, it needs a type of source and it needs a type of destination. So we are taking a source and a destination and auto mapper is doing the mapping for us. If the name of the property is exactly match with each other, auto mapper will just map the value of that property from the source to the destination. And if they are not matching, we have to explicitly define the mapping between those properties in these two models.
+5. After that we have to create a constructor and inside the constructor we will now create the mappings. Mappings can be created using the method CreateMap<>. CreateMap<> needs two types, it needs a type of source and it needs a type of destination. So we are taking a source and a destination and auto mapper is doing the mapping for us. If the name of the property is exactly match with each other, auto mapper will just map the value of that property from the source to the destination. And if they are not matching, we have to explicitly define the mapping between those properties in these two models.
 
-6. For an example, if we had two classes, for example a user DTO and a user domain model, and they had some properties, for example, a property called full name in the user DTO, and a property called full name in the user domain model, then in the auto mapper we could define the property mapping like, let's say we need the source first. So let's say there is a conversion happening from DTO to domain model. So UserDTO as a source and the destination is UserDomain model. - CreateMap<UserDTO, UserDomain>();
+6. For an example, if we had two classes, a user DTO and a user domain model, and they had some properties, for example, a property called full name in the user DTO, and a property called full name in the user domain model, then in the auto mapper we could define the property mapping like, let's say we need the source first. So let's say there is a conversion happening from DTO to domain model. So UserDTO as a source and the destination is UserDomain model. - CreateMap<UserDTO, UserDomain>();
 
 7. Now auto mapper does give us a smart way to do a reverse mapping as well. In case you also want to map domain model to DTO. Either you can just type it one more time and change the values around, or you can use a reverse map. Using a reverse map, auto mapper automatically defines a reverse map between the source and destination as well. -  CreateMap<UserDTO, UserDomain>().ReverseMap();
 
@@ -66,7 +66,7 @@ namespace NZWalks.API.Mappings
     }
     public class UserDomain
     {
-        public string FullName { get; set; }
+        public string Name { get; set; }
     }
 }
 
