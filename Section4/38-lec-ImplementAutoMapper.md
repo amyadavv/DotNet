@@ -4,7 +4,7 @@
 
 1. Auto mapper is just another way to do this stuff. It is not a complete replacement, so if you want, you can stick with this mapping of the DTOs to domain models or the domain models to DTOs. Thats is totally fine. But if you want, you can also reduce these lines of code by a single line of code by using auto mapper.
 
-2. To use auto mapper we have to install the packages for auto mapper. Right click on the dependencies - click manage NuGet packages and browse for package called auto mapper. 
+2. To use auto mapper we have to install the packages for auto mapper. Right click on the dependencies - click manage NuGet packages and browse for package called 'auto mapper'. 
 
 3. We now want to create the mapping profiles for our models. For that I will create a folder inside the project. Inside the mappings folder I will create a profiles class, or you can also call it a mapping class. 
 
