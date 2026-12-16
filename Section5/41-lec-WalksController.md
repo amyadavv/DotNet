@@ -62,7 +62,7 @@ public interface IWalkRepository
 }
 ```
 
-14. Now we have to create the concrete implementation `SQLWalkRepository.cs`. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet.
+9. Now we have to create the concrete implementation `SQLWalkRepository.cs`. Now this concrete class will implement the `IWalkRepository` and it has a method that has not been implemented yet.
 
 ```c#
 public class SQLWalkRepository : IWalkRepository
@@ -83,13 +83,9 @@ public class SQLWalkRepository : IWalkRepository
 }
 ```
 
-17. So we have the first method ready and we will use this method in the controller, but we haven't injected the repository, which is this new repository into our application. So don't forget to do that because otherwise you will end up in an exception that this because the controller won't be able to get any instance of this repository. So make sure once you have created a new interface and a new implementation, we need to inject this and we can inject this after this line. So I will copy paste this one more time and say I'm adding this service `IWalkRepository` and the implementation `SQLWalkRepository`. So now I've injected this in the `Program.cs` file.
+10. So we have the first method ready and we will use this method in the controller, but we haven't . So don't forget to injected this new repository into our application otherwise you will end up in an exception because the controller won't be able to get any instance of this repository. ` builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>(); `
 
-```c#
-builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>();
-```
-
-18. I can now inject this in the constructor of the `WalksController`. So open `WalksController` again and in the constructor I can now inject the `IWalkRepository`, give it a name and assign field as well. Now let's use this private field and let's say `await walkRepository.CreateAsync(walkDomainModel);` because it doesn't have any other method for now and it we will give the domain model to this method.
+11. I can now inject IWalkRepository in the constructor of the `WalksController`. 
 
 ```c#
 private readonly IMapper mapper;
