@@ -1,18 +1,10 @@
 # Walks Controller
 
-2. So I will create a new controller so I can close this dbcontext for now. And in the controllers I will right click on the controllers folder, add a new controller, I will select API from the left hand side and will use the API controller empty template. So click on that and click on the add button. I will call this the Walks controller. So I will rename this to `WalksController.cs`, click on the add button.
+1. So I will create a new controller 'WalksController.cs'.
 
-3. So we have the same empty API controller which is attribute. It has the attribute of `[ApiController]` telling our application that this is the API controller and not a MVC controller. We also have the route which is pointing to `/api/walks`. So if you reach this endpoint you will reach this controller and then we want to access the action method using the HTTP verbs.
+2. So we have the same empty API controller it has the attribute of `[ApiController]` telling our application that this is the API controller and not a MVC controller. We also have the route which is pointing to `/api/walks`.
 
-```c#
-[Route("api/[controller]")]
-[ApiController]
-public class WalksController : ControllerBase
-{
-}
-```
-
-4. The first action method that we will create for the Walks controller will be to create a new walk and we will go from there to perform all the other CRUD operations. So let's first create a new walk. So this will be the create walk and this will be a post method as we saw in the previous few lectures and sections which for regions. So this will be accessed through the POST HTTP verb and it will point to `/api/walks`. And now let's create the asynchronous method structure for this action method. So we'll say `public async Task<IActionResult>` and we can call this the `Create` method. Now because this is a post method, we would need to decorate this with the `[HttpPost]` attribute.
+3. This will be the create walk and this will be a post method. So this will be accessed through the POST HTTP verb and it will point to `/api/walks`.
 
 ```c#
 [HttpPost]
