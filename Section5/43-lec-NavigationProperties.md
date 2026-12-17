@@ -58,7 +58,7 @@ namespace NZWalk.API.Models.DTO
 
 11. Now we also have to define the mappings in the `AutoMapperProfiles.cs`. The mapping should be like this `CreateMap<Difficulty, DifficultyDTO>().ReverseMap();`
 
-12. Inside the `WalkDTO.cs` add the remaining properties. So we have added the `RegionDTO`, but we also want to show the difficulty information. Now we have the information of the IDs already inside these two, we can now go on and remove the ID properties and this will be all the walk information and then the region information and the difficulty information.
+12. Inside the `WalkDTO.cs` add the remaining properties. So we have added the `RegionDTO`, but we also want to show the difficulty information. Now we have the information of the IDs already inside these two properties which is `RegionDTO` and `DifficultyDTO`, we can now go on and remove the ID properties and this will be all the walk information and then the region information and the difficulty information.
 
 ``` c#
 
@@ -77,9 +77,3 @@ namespace NZWalk.API.Models.DTO
 }
 
 ```
-
-
-
-
-
-   now come back to the controller and inside the walk DTO  So we have everything that we have in the database now reflecting back to the client as well. So let's try this out. Swagger is up and running and we will scroll down to the Walks endpoint and we will try the get all walks again. So try it out, hit the execute button and if I scroll down, we have the same success response back with an array of the walks. We only have one walk, but you can see we have the ID name, description, length, walk, image for this walk and this is all the walk information we need. But apart from that, we now also have the region information, which is the ID code name and the image of the region as well. And with that, we also have the difficulty information with the ID and the name. So we are sending all the information we need. Back to the client now using these navigation properties so you can see how easy it is to use navigation properties and entity framework code to get all the related information back from the client, from the database and send it to the client. Now, this is totally optional. If you want information to be passed through to the client, then you use navigation properties. If you don't want to send it, you can modify your DTO to just not send this. So this is totally customizable and you know, if the client needs this information, then you should totally send it back. So we are done with the get all method of walks. Now in the next lecture, we will work on getting a single walk back along with their related information.
