@@ -1,7 +1,30 @@
 # GetWalkById Action Method
 
 
-1. 
+1. WalkController.cs
+
+``` c# 
+ // Get Walk By Id
+ // GET: api/walks/{id}
+
+ [HttpGet]
+ [Route("{id:Guid}")]
+
+ public async Task<IActionResult> GetById ([FromRoute] Guid id)
+ {
+     var walkDomainModel = await walkRepository.GetByIdAsync(id);
+
+     if(walkDomainModel == null)
+     {
+         return NotFound();
+     }
+
+     return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+ }
+
+```
+
+2. 
 
 
 
