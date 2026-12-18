@@ -14,7 +14,7 @@
 
 5. Following is a operation that is going to the database, and if there's a network failure or there's a unresponsiveness over the line, this call can lead to longer wait times, therefore decreasing the performance of our application because of this main thread will be blocked, we won't be able to take further request.
 
-
+```c#
 // GET ALL REGION
 // GET: https//localhost:portnumber/api/regions
 [HttpGet]
@@ -34,6 +34,7 @@ public IActionResult GetAll()
     }
     return Ok(regionDTO);
 }
+```
 
 6. The return type for asynchronous methods in ASP.NET Core is a 'Task'. Every return type is wrapped inside a task. ( public async Task<IActionResult>  GetAll() ). 
 
@@ -60,7 +61,9 @@ public IActionResult GetAll()
     return Ok(regionDTO);
 }
 
-11. using Microsoft.AspNetCore.Http;
+11.
+```c#
+ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.Json;
@@ -236,6 +239,7 @@ namespace NZWalks.API.Controllers
         }
     }
 } 
+```
 
 12.  dbContext.Regions.Remove(regionDomainModel);
  // Remove method doesn't have a remove async method. Remove is still synchronous, so we can't have a remove async method.
