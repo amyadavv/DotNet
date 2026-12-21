@@ -18,7 +18,7 @@ we have a model builder which we will use in our in the part of the data seeding
 
 4. So I cannot use Guid.NewGuid() because that will change the value every time I run entity framework core migrations.
 
-5. So I will create three identifiers for the guid identifiers for difficulties. And you can do that using the C-sharp interactive window. If you don't know how to get to it, you can go through it from View -> other windows -> and you can open C-sharp interactive window and you can generate guids just like normally we do it using this window so you can type Guid.NewGuid(). It's a method and just press enter and this will generate a new guid for us. "Id = Guid.Parse("304c4e1d-a75e-4422-910f-2091970315e3"),"
+5. So I will create three identifiers for the guid identifiers for difficulties. And you can do that using the C-sharp interactive window. If you don't know how to get to it, you can go through it from View -> other windows -> and you can open C-sharp interactive window and you can generate guids just like normally we do it using this window so you can type Guid.NewGuid(). It's a method and just press enter and this will generate a new guid for us. `Id = Guid.Parse("304c4e1d-a75e-4422-910f-2091970315e3"),`
 
 6. Now the way to seed is really simple. "modelBuilder.Entity<Difficulty>().HasData(difficulties);" So the difficulties should be the list of the array. And this will basically seed difficulties to the database.
 
