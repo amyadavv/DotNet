@@ -1,1 +1,45 @@
-We are almost at the end of the CRUD operations for the Walks controller and we want to now implement the delete operation. So let's first start with the comment and say this is the delete a walk by ID and this is the delete keyword and the API URL is API forward slash walks forward, slash the ID and if I access this URL using this http verb, we should expect a delete operation. So let's create this structure public async task of type I action result and we will call this the delete method. Let's annotate this with the http delete attribute. And create a route for that as well, which will take an ID parameter and that is of type grid in here as well. The method will expect something from the route and that will be of type grid with the name of ID. So now we want to create a repository definition and method for this delete operation. So I will open the I walk repository and create a delete async method which will take a grid of type Typekit and the name is ID. In return it will respond with a task of walk and that could be nullable based on if we are able to find a walk or not. Now for the implementation, I will open SQL walk repository and implement the interface. So control.to implement the interface. We have the method over here. So let's create this as an async method first and let's try to find this this walk first. So await Dbcontext dot walk dot first or default async x such that x.id is equal to the ID coming over here. Let's store that in a variable so we can call this existing walk. Now we will check if existing walk is equal to null, then return a null back. Otherwise we will do a delete operation. So await we will do a delete operation using the DB context. So db context dot walks dot remove and we don't have a remove async method. That's why we are not using the await. So we will pass the existing walk to the remove method and in the last line we will say save changes. So await db context dot save changes async and finally we return the deleted walk back. So we have the delete method ready. We can now use it within the controller and we will just call the repository directly. So await the work repository dot delete async method and pass the identifier based on the result which I will store over here. So deleted VOC domain model. So that's my variable name. If deleted work is null, then respond with a not found back which is a 404. Otherwise we want to map the domain model to DTO and then we will return the okay response back. And this will be mapper dot map map into a DTO. So the voc DTO from um the deleted VOC domain model. And that will be our response. So now the controller is also ready. It's now time to test this. We have one block in the database which we will delete now. So Swagger is running and we will scroll down to the endpoint where we want to test the delete functionality. So we will click on try it Out and we want to pass a identifier and we can take the identifier from the works table. So copy that, paste it over here and execute. And this is performing the delete operation. So it came back with a 200 success response with the deleted walk over here. If I send it again, we should get a 404 not found back. So with this we have completed the CRUD operations on walks and we also saw how we could use navigation properties to get related data of the related tables or DB sets of a domain or an entity.
+# Delete Controller
+
+1. Walks Controller
+
+```c#
+
+ // Delte a Walk By Id
+ // DELETE: /api/Walks/{id}
+ [HttpDelete]
+ [Route("{id:Guid}")]
+ public async Task<IActionResult> Delete([FromRoute] Guid id)
+ {
+     var deletedWalkDomainModel = await walkRepository.DeleteAsync(id);
+
+     if(deletedWalkDomainModel == null)
+     {
+         return NotFound();
+     }
+
+     return Ok(mapper.Map<WalkDTO>(deletedWalkDomainModel));
+
+ }
+```
+
+2. IWalkRepository.cs - `Task<Walk?> DeleteAsync(Guid id);`
+
+3. SQLWalkRepository
+
+``` c#
+public async Task<Walk?> DeleteAsync (Guid id )
+{
+    var existingWalk = await dbContext.Walks.FirstOrDefaultAsync(x => x.Id == id);
+
+    if(existingWalk == null)
+    {
+        return null;
+    }
+
+    dbContext.Walks.Remove(existingWalk);
+    await dbContext.SaveChangesAsync();
+
+    return existingWalk;
+
+}
+```
