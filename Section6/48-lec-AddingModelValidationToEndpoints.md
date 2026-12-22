@@ -141,7 +141,7 @@ namespace NZWalk.API.Models.DTO
 
 ```
 
-13. AddWalkRequestDto.cs, UpdateWalkRequestDto.cs, 
+13. AddWalkRequestDto.cs, UpdateWalkRequestDto.cs, and WalkController.cs
 
 ``` c#
 
@@ -208,4 +208,55 @@ namespace NZWalk.API.Models.DTO
 
 ```
 
- And similar to the before the ADD region request, which I can just open from here, I can basically copy it because the validations ideally are the same on ADD and update because our, our business business is requiring that. So I'm copying the same validations in the update. If you have if you have requirements for a different validation, you can totally go ahead and add the data annotations as per your liking or the business requirements. So now that this is done, I can now have the same Model state validation over here. So let's say if Model state.is valid, then we go on and update our region and otherwise we return a bad request. And we return the Model State in that bad request. And with that we have validated two of our endpoints. So now we can switch to the VOCs controller, which will have two endpoints as well, the create and the update. So let's go on and validate the create first. So add VOC and in here let's see what required properties we have. So I need the ID, sorry, the name to be required. Then the description to be required length. The image is not required, but I do need the difficulty ID and the region ID. So all these are required fields apart from the VOC image URL. After that let's use the same name like let's say a minimum of something on the name. So, so a max length of let's say 100 on the VOC. And for the description, let's say it's a thousand characters on the description and length. Let's say length has a range of something. So we also have a range over here which we can provide a minimum and a maximum. So let's say the minimum was zero and the maximum was 50km long. So that and then we have difficulty ID and the region ID So with that, we have also given the data annotations for validations on this ad VOC request, DTO and we'll do something similar for the update as well. So update VOC request DTO would ideally be the same, so I will copy all of this and paste it to the update model as well. So the validations have been added and it's now time to block the invalid requests from the controller. So works controller on the create method, I will use the if condition if model state.is valid. Then create this walk and otherwise just return a bad request with the Model State because that has the collection of errors and I'll do the same thing on the update. So I'll say Model State is valid then go on and update it. Otherwise return a bad request with the Model State. So with that we are blocking all of our endpoints and we are blocking all the bad data from the endpoints. And if you test this functionality, it will behave exactly the same as how we tested the initial method. So I would suggest you to go on and run your application and test out the different model validations. And if you have different requirements, you can add different data annotations.
+``` c#
+
+// POST: api/walks
+[HttpPost]
+public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+{
+    if(ModelState.IsValid)
+    {
+        // Map DTO to domain model
+        var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);
+
+        await walkRepository.CreateAsync(walkDomainModel);
+
+        // Map domain model to DTO
+
+        return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+    }
+    else
+    {
+        return BadRequest(ModelState);
+    }
+    
+}
+
+
+// Update walk by Id 
+// PUT: /api/Walks/{id}
+[HttpPut]
+[Route("{id:Guid}")]
+public async Task <IActionResult>  Update ([FromRoute] Guid id, [FromBody] UpdateWalkRequestDto updateWalkRequestDto )
+{
+    if(ModelState.IsValid)
+    {
+        var walkDomainModel = mapper.Map<Walk>(updateWalkRequestDto);
+        walkDomainModel = await walkRepository.UpdateAsync(id, walkDomainModel);
+
+        if (walkDomainModel == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+
+    }
+    
+    else
+    {
+        return BadRequest(ModelState);
+    }
+}
+
+```
