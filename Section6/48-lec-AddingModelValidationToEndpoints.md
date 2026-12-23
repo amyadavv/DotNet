@@ -4,7 +4,7 @@
 
 2. If this is in a wrong format Guid, it will give us a 404 error anyway because it is unable to match to our route. `[Route("{id:Guid}")]`
 
-3. we are getting the request in the create and the update endpoints. So we need to validate the create and update the endpoints for the region controller and in the walks controller.
+3. We are getting the request in the create and the update endpoints. So we need to validate the create and update the endpoints for the region controller and in the walks controller.
 
 4. We do model validations using data annotations on the request DTO and we can use it and we can then see model state of this model to see if it is valid or not.
 
@@ -12,7 +12,7 @@
 
 6. Open the AddRegionRequestDto.cs and add some data annotations to it and add validations to it.
 
-7. We have three properties in here, which is the code, name and the region image URL. Now out of these three properties, we want two of these to have a value. These two properties can never be null, so we can add a required data attribute to it. So inside square brackets I can write [Required] and this is coming from System.ComponentModel.DataAnnotations.So ASP.NET Core has built in data annotations that we can use and we can then use the Model State to validate our model.
+7. We have three properties in here, which is the code, name and the region image URL. Now out of these three properties, we want two of these to have a value. These two properties can never be null, so we can add a required data attribute to it. So inside square brackets I can write [Required] and this is coming from System.ComponentModel.DataAnnotations. So ASP.NET Core has built in data annotations that we can use and we can then use the Model State to validate our model.
 
 8. So I will mark this code property as [Required] and I will also mark the name property as [Required] because they both are not nullable.
 
